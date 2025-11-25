@@ -17,21 +17,15 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
-
-## Constitution Check
-
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
-
-[Gates determined based on constitution file]
+**Language/Version**: Python 3.11+, TypeScript 5.x
+**Primary Dependencies**: FastAPI (backend), Next.js (frontend), Pandas (data analysis), Plotly/D3.js (visualization)
+**Storage**: CSV file (`StudentsPerformance.csv`)
+**Testing**: pytest (backend), Jest/React Testing Library (frontend)
+**Target Platform**: Web Browser
+**Project Type**: Web Application (Python Backend + Next.js Frontend)
+**Performance Goals**: Interactive (<500ms response time for visualizations)
+**Constraints**: Must run on a standard local development machine.
+**Scale/Scope**: Focused on the analysis of the provided dataset.
 
 ## Project Structure
 
@@ -48,51 +42,31 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
 backend/
-├── src/
-│   ├── models/
+├── app/
+│   ├── api/
+│   │   └── endpoints/
 │   ├── services/
-│   └── api/
-└── tests/
+│   │   └── analysis/
+│   └── main.py
+├── tests/
+│   ├── integration/
+│   └── unit/
+└── requirements.txt
 
 frontend/
-├── src/
+├── app/
 │   ├── components/
+│   │   └── visualizations/
 │   ├── pages/
 │   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── tests/
+└── package.json
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: The project is a web application with a Python backend and a Next.js frontend, following the structure outlined above. This separation allows for clear concerns between the data analysis and the presentation layers.
 
 ## Complexity Tracking
 

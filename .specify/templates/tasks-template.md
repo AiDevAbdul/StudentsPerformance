@@ -20,10 +20,9 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Backend**: `backend/app/`, `backend/tests/`
+- **Frontend**: `frontend/app/`, `frontend/tests/`
+- Paths shown below are examples and should be adjusted based on the `plan.md` structure.
 
 <!-- 
   ============================================================================
@@ -83,16 +82,16 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Backend contract test for [endpoint] in `backend/tests/contract/test_[name].py`
+- [ ] T011 [P] [US1] Frontend component test for [component] in `frontend/tests/components/test_[name].tsx`
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
+- [ ] T012 [P] [US1] Create backend service for [feature] in `backend/app/services/analysis/[service].py`
+- [ ] T013 [US1] Create API endpoint for [feature] in `backend/app/api/endpoints/[endpoint].py`
+- [ ] T014 [P] [US1] Create frontend component for [visualization] in `frontend/app/components/visualizations/[component].tsx`
+- [ ] T015 [US1] Add frontend page to display [feature] in `frontend/app/pages/[page].tsx`
+- [ ] T016 [US1] Add validation and error handling for backend and frontend
 - [ ] T017 [US1] Add logging for user story 1 operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
